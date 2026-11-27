@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <title>마카오·홍콩 여행 가이드</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- 아이콘 모음 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1114 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></symbol>
+      <symbol id="i-today" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10h6M6.5 14h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v9a2.5 2.5 0 01-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 014 15.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 12.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><path d="M12 2.8l9.2 9.2-9.2 9.2L2.8 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 14v-2.5h5M12.5 9l2 2.5-2 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.2l2.7 2.7L16.2 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check-fill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12.2l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <button class="day-arrow" id="dayPrev" aria-label="이전 날"><svg><use href="#i-left"/></svg></button>
+    <button class="day-title" id="dayTitle" aria-label="날짜 고르기"></button>
+    <button class="day-arrow" id="dayNext" aria-label="다음 날"><svg><use href="#i-right"/></svg></button>
+  </header>
+
+  <main id="app">
+    <section class="view" id="view-map">
+      <div id="banners"></div>
+      <div class="zone-tabs" id="zoneTabs"></div>
+      <div class="map-wrap" id="mapWrap">
+        <div id="map"></div>
+        <div class="map-fabs">
+          <button class="fab" id="btnLocate" aria-label="내 위치 찾기"><svg><use href="#i-locate"/></svg></button>
+          <button class="fab" id="btnExpand" aria-label="지도 크게 보기"><svg><use href="#i-expand"/></svg></button>
+        </div>
+        <div class="origin-note" id="originNote"></div>
+      </div>
+      <div class="filters">
+        <div class="chips" id="catChips"></div>
+        <div class="chips dist" id="distChips"></div>
+      </div>
+      <div class="list-head" id="listHead"></div>
+      <ul class="place-list" id="placeList"></ul>
+    </section>
+
+    <section class="view" id="view-today" hidden></section>
+    <section class="view" id="view-show" hidden></section>
+    <section class="view" id="view-help" hidden></section>
+    <section class="view" id="view-mine" hidden></section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-view="map" class="active"><svg><use href="#i-map"/></svg>지도</button>
+    <button data-view="today"><svg><use href="#i-today"/></svg>오늘 일정</button>
+    <button data-view="show"><svg><use href="#i-card"/></svg>보여주기</button>
+    <button data-view="help"><svg><use href="#i-help"/></svg>도움말</button>
+    <button data-view="mine"><svg><use href="#i-star"/></svg>내 기록</button>
+  </nav>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-body" role="dialog" aria-modal="true">
+      <div class="grabber"></div>
+      <button class="sheet-close" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+
+  <div class="bigcard" id="bigcard" hidden>
+    <div id="bigcardContent"></div>
+    <button class="speak-btn" id="speakBtn" aria-label="중국어로 들려주기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18.3 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="speakLabel">중국어로 들려주기</span>
+    </button>
+    <button class="bigcard-close" data-close-big>닫기</button>
+  </div>
+
+  <div class="sheet" id="dayPicker" hidden>
+    <div class="sheet-backdrop" data-close-day></div>
+    <div class="sheet-body">
+      <div class="picker-title">날짜 고르기</div>
+      <div id="dayPickerList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- 잠금 화면 -->
+  <div class="lock" id="lock" hidden>
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <h1>마카오·홍콩 여행 가이드</h1>
+      <p class="lock-sub">비밀번호를 입력해 주세요.<br>이 폰에서는 처음 한 번만 입력하면 돼요.</p>
+      <input id="lockPw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호">
+      <label class="lock-show"><input type="checkbox" id="lockShow"> 비밀번호 보이기</label>
+      <div class="lock-err" id="lockErr" role="alert"></div>
+      <button id="lockBtn" class="wide-btn">열기</button>
+      <p class="lock-help">비밀번호를 모르시면 아드님께 물어보세요.</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data/places.js"></script>
+  <script src="data/phrases.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/gate.js"></script>
+</body>
+</html>
